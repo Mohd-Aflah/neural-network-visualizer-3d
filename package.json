@@ -1,0 +1,1 @@
+{"name":"neural-network-visualizer-3d","version":"1.0.0","type":"module","license":"MIT","author":"Mohammed Aflah <support@aflah.xyz>","scripts":{"start":"npx serve .","test":"node --test"}}
