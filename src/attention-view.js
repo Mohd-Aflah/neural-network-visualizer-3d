@@ -71,10 +71,7 @@ function drawGrid(asked) {
   const test = head.evaluate(unseen);
   $('score').textContent =
     `${percent(test.accuracy)} right on ${unseen.length} rows it never trained on, after ${head.step} updates.`;
-  const top = el('tr');
-  top.append(el('td'), ...LETTERS.map((l) => el('th', l)));
   $('grid').replaceChildren(
-    top,
     ...LETTERS.map((letter, i) => {
       const line = el('tr', '', i === asked ? 'on' : '');
       line.append(
@@ -105,6 +102,7 @@ function frame(now) {
   }
   requestAnimationFrame(frame);
 }
+$('letters').append(...LETTERS.map((letter) => el('th', letter)));
 $('play').onclick = () => play(!playing);
 $('next').onclick = newCards;
 $('reset').onclick = reset;
