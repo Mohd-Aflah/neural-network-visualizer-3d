@@ -36,7 +36,16 @@
       <section>
         <h2>What it has learned</h2>
         <p id="score"></p>
-        <div class="scroll"><table id="grid"></table></div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr id="letters">
+                <th scope="col"><span class="hidden">Letter asked about</span></th>
+              </tr>
+            </thead>
+            <tbody id="grid"></tbody>
+          </table>
+        </div>
         <p class="note">
           Each row is a letter being asked about, and each column is the letter on a card. Pink means "look here" and
           teal means "ignore this". Nobody tells it that A should match A. The pink diagonal appears because looking
