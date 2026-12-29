@@ -13,6 +13,7 @@ Watch a real neural network learn, live in your browser. Weights thicken and cha
 - Change layers, neurons, activation, learning rate and noise
 - Accuracy and loss measured on 400 points the network never trains on
 - No machine learning library, no server, no account
+- A second page that shows [attention](https://mohd-aflah.github.io/neural-network-visualizer-3d/attention.html), the core of language models, learning where to look
 
 ## Run it
 

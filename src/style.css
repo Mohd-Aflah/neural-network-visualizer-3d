@@ -44,8 +44,12 @@ h1 {
   line-height: 1.1;
   font-weight: 700;
 }
+header a {
+  color: var(--ink);
+  pointer-events: auto;
+}
 #hint {
-  margin: 10px 0 0;
+  margin: 10px 0 6px;
   color: var(--soft);
 }
 #score {
