@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" style="--h:350">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The mathematics | Neural Network Visualizer 3D</title>
+<meta name="description" content="The formulas behind the learning, as the code uses them.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://neural.aflah.xyz/documentation/mathematics/">
+<meta property="og:title" content="The mathematics | Neural Network Visualizer 3D"><meta property="og:description" content="The formulas behind the learning, as the code uses them."><meta property="og:image" content="https://neural.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<link rel="stylesheet" href="../../kit/look.css">
+<script src="../../kit/kit.js" data-first="dark"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> Neural Network Visualizer 3D</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> Neural Network Visualizer 3D</a>
+  <nav aria-label="Main">
+    <div><p>Learn</p><a href="../../" data-for="train"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M200,152a31.84,31.84,0,0,0-19.53,6.68l-23.11-18A31.65,31.65,0,0,0,160,128c0-.74,0-1.48-.08-2.21l13.23-4.41A32,32,0,1,0,168,104c0,.74,0,1.48.08,2.21l-13.23,4.41A32,32,0,0,0,128,96a32.59,32.59,0,0,0-5.27.44L115.89,81A32,32,0,1,0,96,88a32.59,32.59,0,0,0,5.27-.44l6.84,15.4a31.92,31.92,0,0,0-8.57,39.64L73.83,165.44a32.06,32.06,0,1,0,10.63,12l25.71-22.84a31.91,31.91,0,0,0,37.36-1.24l23.11,18A31.65,31.65,0,0,0,168,184a32,32,0,1,0,32-32Zm0-64a16,16,0,1,1-16,16A16,16,0,0,1,200,88ZM80,56A16,16,0,1,1,96,72,16,16,0,0,1,80,56ZM56,208a16,16,0,1,1,16-16A16,16,0,0,1,56,208Zm56-80a16,16,0,1,1,16,16A16,16,0,0,1,112,128Zm88,72a16,16,0,1,1,16-16A16,16,0,0,1,200,200Z"/></svg> Train</a><a href="../../#one-update" data-for="one-update"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H104a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM104,72H216a8,8,0,0,0,0-16H104a8,8,0,0,0,0,16ZM216,184H104a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM43.58,55.16,48,52.94V104a8,8,0,0,0,16,0V40a8,8,0,0,0-11.58-7.16l-16,8a8,8,0,0,0,7.16,14.32ZM79.77,156.72a23.73,23.73,0,0,0-9.6-15.95,24.86,24.86,0,0,0-34.11,4.7,23.63,23.63,0,0,0-3.57,6.46,8,8,0,1,0,15,5.47,7.84,7.84,0,0,1,1.18-2.13,8.76,8.76,0,0,1,12-1.59A7.91,7.91,0,0,1,63.93,159a7.64,7.64,0,0,1-1.57,5.78,1,1,0,0,0-.08.11L33.59,203.21A8,8,0,0,0,40,216H72a8,8,0,0,0,0-16H56l19.08-25.53A23.47,23.47,0,0,0,79.77,156.72Z"/></svg> One update</a><a href="../../#compare" data-for="compare"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z"/></svg> Compare</a><a href="../../#attention" data-for="attention"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></svg> Attention</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/neural-network-visualizer-3d"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>Everything is worked out in your browser. No library does the learning.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../guide/">Using it</a><a href="../mathematics/" aria-current="page">The mathematics</a><a href="../comparing/">Comparing designs</a><a href="../paper/">Research paper</a><a href="../code/">Run it and use the code</a><a href="../limits/">Limits</a></aside>
+<article class="prose">
+<h1>The mathematics</h1>
+<p class="lead">The formulas behind the learning, as the code uses them.</p>
+<h2 id="how-a-network-answers">How a network answers</h2>
+<p>Each neuron adds up its inputs, each multiplied by a weight, and adds its bias: <code>z = w1 x1 + w2 x2 + ... + b</code>. A hidden neuron passes on <code>tanh(z)</code> or <code>max(0, z)</code>. The last neuron passes on <code>sigmoid(z) = 1 / (1 + e^(-z))</code>, a number between 0 and 1 that is read as the chance that the point should be 1.</p>
+
+<h2 id="how-it-learns">How it learns</h2>
+<p>The loss of a point is the cross-entropy: <code>-log(p)</code> when the right answer is 1 and <code>-log(1 - p)</code> when it is 0, where <code>p</code> is the answer. For this pair of sigmoid and cross-entropy, the slope at the last neuron is simply <code>p - y</code>.</p>
+<p>Backpropagation sends this error back. A weight&#39;s slope is the error of the neuron it leads to, times the value that came through it. The error of an earlier neuron is the sum of the errors it caused, each times the weight between them, times the slope of its own activation.</p>
+<div class="scroll"><table><thead><tr><th>Optimiser</th><th>Step for a slope g</th></tr></thead><tbody><tr><td>Plain descent</td><td><code>rate * g</code></td></tr><tr><td>Momentum</td><td><code>m = 0.9 m + g</code>, then <code>rate * m</code></td></tr><tr><td>Adam</td><td><code>m = 0.9 m + 0.1 g</code>, <code>v = 0.999 v + 0.001 g^2</code>, both corrected for their start at zero, then <code>rate * m / (sqrt(v) + 1e-8)</code></td></tr></tbody></table></div>
+<p>L2 adds <code>L2 * w</code> to the slope of each weight, not of a bias. The page &quot;One update&quot; shows all of this with real numbers.</p>
+
+<h2 id="the-attention-page">The attention page</h2>
+<p><code>src/attention.js</code> holds one attention head with three tables of weights: a question vector and a label vector for each letter, and an output table for each number. A row shows five different letters, each with a number, and one letter is asked about. The match between a question and a label is their dot product, divided by the square root of the vector length. Softmax turns the matches into shares that add up to 100%, and the answer is the average of the outputs weighted by those shares.</p>
+<p>It trains on new random rows with Adam, 16 rows per update. The gradients are worked out by hand and tested against numerical ones. In the tests, 600 updates take it from below 35% to above 97% right on 400 unseen rows. This is a teaching example: a language model has many heads, learns longer vectors and also uses the order of words.</p>
+
+<p class="next"><a href="../guide/">Back: Using it</a><a href="../comparing/">Next: Comparing designs</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

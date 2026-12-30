@@ -1,202 +1,32 @@
-/* Two opposing inks, pink and teal, on pale lilac: the same pair means class and sign everywhere. */
-:root {
-  --bg: #e9e3f2;
-  --ink: #33204a;
-  --soft: #6d5a85;
-  --pink: #d6336c;
-  --teal: #0f857c;
-  --panel: #f7f4fb;
-  --line: #cbbfdd;
-}
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  height: 100dvh;
-  overflow: hidden;
-  background: var(--bg);
-  color: var(--ink);
-  font:
-    16px/1.4 'Century Gothic',
-    'Avenir Next',
-    Futura,
-    'Segoe UI',
-    sans-serif;
-}
-#view {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  touch-action: none;
-}
-header {
-  position: fixed;
-  left: 30px;
-  top: 24px;
-  max-width: 430px;
-  pointer-events: none;
-}
-h1 {
-  margin: 0;
-  font-size: 36px;
-  line-height: 1.1;
-  font-weight: 700;
-}
-header a {
-  color: var(--ink);
-  pointer-events: auto;
-}
-#hint {
-  margin: 10px 0 6px;
-  color: var(--soft);
-}
-#score {
-  position: fixed;
-  right: 30px;
-  top: 24px;
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  gap: 6px 24px;
-  text-align: right;
-  pointer-events: none;
-}
-#score b {
-  display: block;
-  font-size: 26px;
-  font-variant-numeric: tabular-nums;
-}
-#score span {
-  color: var(--soft);
-  font-size: 14px;
-}
-#curve {
-  grid-column: 1/-1;
-  width: 100%;
-  height: 55px;
-}
-form {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  align-items: end;
-  gap: 16px;
-  padding: 14px 30px 40px;
-  background: var(--panel);
-  border-top: 1px solid var(--line);
-}
-label {
-  display: grid;
-  gap: 4px;
-  font-size: 14px;
-  color: var(--soft);
-}
-select {
-  font: inherit;
-  font-size: 16px;
-  color: var(--ink);
-  padding: 7px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fff;
-}
-input {
-  accent-color: var(--ink);
-  width: 110px;
-  height: 34px;
-}
-button {
-  font: inherit;
-  font-weight: 700;
-  padding: 9px 18px;
-  border-radius: 20px;
-  border: 2px solid var(--ink);
-  background: none;
-  color: var(--ink);
-  cursor: pointer;
-  white-space: nowrap;
-}
-#play {
-  background: var(--ink);
-  color: #fff;
-  min-width: 94px;
-}
-:focus-visible {
-  outline: 3px solid var(--pink);
-  outline-offset: 2px;
-}
-#key {
-  position: fixed;
-  left: 30px;
-  right: 30px;
-  bottom: 10px;
-  margin: 0;
-  font-size: 14px;
-  color: var(--soft);
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-#key i {
-  width: 18px;
-  height: 4px;
-  background: var(--pink);
-}
-#key .neg {
-  background: var(--teal);
-  margin-left: 12px;
-}
-#key a {
-  margin-left: auto;
-  color: inherit;
-}
-@media (max-width: 900px) {
-  header {
-    left: 16px;
-    top: 12px;
-    right: 16px;
-  }
-  h1 {
-    font-size: 23px;
-  }
-  #hint {
-    display: none;
-  }
-  #score {
-    left: 16px;
-    right: 16px;
-    top: 68px;
-    text-align: left;
-    gap: 0 12px;
-  }
-  #score b {
-    font-size: 20px;
-  }
-  #score span {
-    font-size: 12px;
-  }
-  form {
-    flex-wrap: wrap;
-    gap: 8px 12px;
-    padding: 10px 16px 48px;
-  }
-  select {
-    padding: 4px;
-  }
-  button {
-    padding: 6px 14px;
-  }
-  #key {
-    left: 16px;
-    right: 16px;
-    font-size: 12px;
-    flex-wrap: wrap;
-    gap: 2px 6px;
-  }
-  #key a {
-    margin: 0;
-  }
-}
+/* What only this site needs. The frame, colours and controls are in kit/. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
+   --one and --zero are the two classes and the two signs of a weight. The points also differ in shape. */
+:root { --one: #cf2f6b; --zero: #0c7f8c; --middle: #f4f1f7; --mark: #5b3fd0; }
+:root[data-theme="dark"] { --one: #ff6b9d; --zero: #35c2cf; --middle: #453a50; --mark: #ffd166; }
+.stack > .head { margin-bottom: 0; } .scroll { position: relative; } .panel:not(.stack) > h2 { margin-bottom: 0.5rem; }
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 1.25rem; align-items: start; }
+#stage { position: relative; height: clamp(20rem, calc(100vh - 19.5rem), 44rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r, 8px); overflow: hidden; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; } #view:active { cursor: grabbing; } #view:focus-visible { outline-offset: -4px; }
+#stage > p { position: absolute; left: 1rem; right: 1rem; bottom: 0.75rem; font-size: 0.9375rem; color: var(--soft); pointer-events: none; }
+#flat { inset: auto 1rem auto; top: 1rem; color: var(--ink) !important; }
+#set { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; } #set > .wide { grid-column: 1 / -1; }
+#inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem 0.75rem; }
+.pair { display: flex; gap: 0.5rem; align-items: end; } .pair label { flex: 1; }
+.three { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1.5fr) minmax(0, 1.1fr); gap: 1.25rem; align-items: start; }
+#board { display: block; width: 100%; aspect-ratio: 1; border-radius: 4px; margin: 0.75rem 0; } #board.draw { cursor: crosshair; }
+#curve { display: block; width: 100%; height: 15rem; margin-top: 0.75rem; }
+#neuron { max-height: 21rem; overflow-y: auto; } .bar { width: 34%; vertical-align: middle; padding-right: 0; } .bar i { display: block; height: 0.55rem; border-radius: 2px; } i.one { background: var(--one); } i.zero { background: var(--zero); }
+.key { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; font-size: 0.875rem; color: var(--soft); } .key span { display: flex; align-items: center; gap: 0.45rem; } .key i { width: 0.75rem; height: 0.75rem; } .key i.one { border-radius: 50%; }
+.file { position: relative; overflow: hidden; display: inline-flex; } .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .file:focus-within { outline: 3px solid var(--brand); outline-offset: 2px; }
+#small-net { width: 100%; max-width: 34rem; display: block; } #small-net path { fill: none; } #small-net path.one { stroke: var(--one); } #small-net path.zero { stroke: var(--zero); } #small-net circle { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; } #small-net text { font-size: 14px; text-anchor: middle; fill: var(--ink); } #small-net .tag { font-size: 13px; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; } #small-net .name { fill: var(--soft); font-size: 13px; }
+.halves { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+#forward td { font-variant-numeric: tabular-nums; }
+#designs select { min-width: 5.5rem; } #designs td, #designs th { vertical-align: middle; padding-right: 0.6rem; }
+#c-rows svg { width: 100%; min-width: 11rem; max-width: 19rem; display: block; } #c-rows path { stroke: var(--line); fill: none; } #c-rows path.mean { stroke: var(--ink); stroke-width: 2; } #c-rows circle { fill: var(--brand); fill-opacity: 0.6; } #c-rows :is(td, th) { vertical-align: middle; }
+#cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.6rem; } main button.card { display: grid; justify-items: center; gap: 0; padding: 0.7rem 0.2rem; border-radius: var(--r, 8px); font-weight: 400; } main button.card[aria-pressed="true"] { background: var(--brand-wash); border-color: var(--brand); color: var(--ink); } .card b { font-size: 1.5rem; } .card span { font-size: 1.1875rem; } .card small { color: var(--soft); font-variant-numeric: tabular-nums; }
+#lines { display: block; width: 100%; height: 9.5rem; } #lines path { fill: none; stroke: var(--one); }
+#question { font-size: 1.375rem; font-weight: 660; text-align: center; } #answer { text-align: center; } .middle { justify-content: center; }
+#grid td { text-align: center; padding: 0.4rem 0.2rem; min-width: 2.6rem; } #grid th, #letters th { text-align: center; padding: 0.4rem 0.2rem; } #grid .on th { background: var(--brand-wash); }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 75rem) { .three { grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); } .three > :last-child { grid-column: 1 / -1; } }
+@media (max-width: 62rem) { .bench, .halves { grid-template-columns: minmax(0, 1fr); } #stage { height: clamp(18rem, 48vh, 26rem); } }
+@media (max-width: 40rem) { .three { grid-template-columns: minmax(0, 1fr); } #cards { gap: 0.3rem; } }

@@ -34,16 +34,19 @@ export class Network {
   forward(x) {
     const out = [x],
       last = this.w.length - 1;
-    this.w.forEach((L, l) => {
-      const a = out[l];
-      out.push(
-        L.map((row, j) => {
-          let z = this.b[l][j];
-          for (let i = 0; i < a.length; i++) z += row[i] * a[i];
-          return l === last ? sigmoid(z) : this.act[0](z);
-        }),
-      );
-    });
+    for (let l = 0; l <= last; l++) {
+      const a = out[l],
+        L = this.w[l],
+        b = this.b[l],
+        next = new Array(L.length);
+      for (let j = 0; j < L.length; j++) {
+        const row = L[j];
+        let z = b[j];
+        for (let i = 0; i < a.length; i++) z += row[i] * a[i];
+        next[j] = l === last ? sigmoid(z) : this.act[0](z);
+      }
+      out.push(next);
+    }
     return out;
   }
   predict(x) {
@@ -70,23 +73,35 @@ export class Network {
     }
     return g;
   }
-  /** One Adam update. */
-  train(data, rate = 0.01) {
+  /**
+   * One update of all weights. optimiser: 'adam', 'momentum' or 'sgd' (plain gradient descent).
+   * l2 pulls every weight, but no bias, towards zero: it adds l2 times the weight to its gradient.
+   */
+  train(data, rate = 0.01, { optimiser = 'adam', l2 = 0 } = {}) {
     const g = this.gradient(data),
       t = ++this.step,
       c1 = 1 - 0.9 ** t,
       c2 = 1 - 0.999 ** t;
     g.forEach((L, l) =>
       L.forEach((r, j) =>
-        r.forEach((gi, i) => {
-          const m = (this.m[l][j][i] = 0.9 * this.m[l][j][i] + 0.1 * gi),
-            v = (this.v[l][j][i] = 0.999 * this.v[l][j][i] + 0.001 * gi * gi),
+        r.forEach((plain, i) => {
+          const isWeight = i < this.w[l][j].length,
+            gi = isWeight ? plain + l2 * this.w[l][j][i] : plain;
+          let d = rate * gi;
+          if (optimiser === 'momentum') d = rate * (this.m[l][j][i] = 0.9 * this.m[l][j][i] + gi);
+          if (optimiser === 'adam') {
+            const m = (this.m[l][j][i] = 0.9 * this.m[l][j][i] + 0.1 * gi),
+              v = (this.v[l][j][i] = 0.999 * this.v[l][j][i] + 0.001 * gi * gi);
             d = (rate * (m / c1)) / (Math.sqrt(v / c2) + 1e-8);
-          if (i < this.w[l][j].length) this.w[l][j][i] -= d;
+          }
+          if (isWeight) this.w[l][j][i] -= d;
           else this.b[l][j] -= d;
         }),
       ),
     );
+  }
+  get parameters() {
+    return this.w.flat(2).length + this.b.flat().length;
   }
   evaluate(data) {
     let loss = 0,
@@ -99,8 +114,32 @@ export class Network {
     return { loss: loss / data.length, accuracy: right / data.length };
   }
 }
+/** What the network may see of a point (a, b). The first two are the point itself. */
+export const INPUTS = {
+  x: ([a]) => a,
+  y: ([, b]) => b,
+  'x squared': ([a]) => a * a,
+  'y squared': ([, b]) => b * b,
+  'x times y': ([a, b]) => a * b,
+  'sine of x': ([a]) => Math.sin(Math.PI * a),
+  'sine of y': ([, b]) => Math.sin(Math.PI * b),
+};
+export const see = (point, inputs) => inputs.map((name) => INPUTS[name](point));
+
 /** Two-class point sets inside the square from -1 to 1. */
 export const DATASETS = {
+  Blobs: (r, n) => {
+    const y = r() < 0.5 ? 1 : 0,
+      far = Math.sqrt(-2 * Math.log(1 - r())) * 0.13,
+      a = r() * 2 * Math.PI,
+      keep = (v) => Math.max(-1, Math.min(1, v));
+    return { x: [far * Math.cos(a), far * Math.sin(a)].map((v) => keep(v + (y ? 0.42 : -0.42) + n * (r() - 0.5))), y };
+  },
+  Stripes: (r, n) => {
+    const x = [r() * 1.9 - 0.95, r() * 1.9 - 0.95],
+      y = Math.floor((x[0] + x[1] + 2) / 0.8) % 2;
+    return { x: x.map((v) => v + n * (r() - 0.5) * 0.4), y };
+  },
   Rings: (r, n) => {
     const y = r() < 0.5 ? 1 : 0,
       a = r() * 2 * Math.PI,

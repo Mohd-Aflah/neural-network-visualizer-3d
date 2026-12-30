@@ -1,0 +1,210 @@
+{
+  "name": "Neural Network Visualizer 3D",
+  "description": "Train a real neural network in your browser and watch it in 3D: every weight, every neuron, one update worked out by hand, designs compared, and attention.",
+  "url": "https://neural.aflah.xyz/",
+  "repo": "https://github.com/Mohd-Aflah/neural-network-visualizer-3d",
+  "hue": 350,
+  "theme": "dark",
+  "note": "Everything is worked out in your browser. No library does the learning.",
+  "packages": ".",
+  "out": ".",
+  "index": "index.html",
+  "nav": [
+    {
+      "name": "Learn",
+      "items": [
+        {
+          "label": "Train",
+          "icon": "graph",
+          "view": "train"
+        },
+        {
+          "label": "One update",
+          "icon": "steps",
+          "view": "one-update"
+        },
+        {
+          "label": "Compare",
+          "icon": "compare",
+          "view": "compare"
+        },
+        {
+          "label": "Attention",
+          "icon": "eye",
+          "view": "attention"
+        }
+      ]
+    }
+  ],
+  "docs": [
+    {
+      "slug": "overview",
+      "title": "Overview",
+      "lead": "What you can do here and how it works.",
+      "parts": [
+        [
+          "README.md",
+          null
+        ],
+        [
+          "README.md",
+          "Features"
+        ],
+        [
+          "README.md",
+          "What was measured"
+        ],
+        [
+          "README.md",
+          "How it works"
+        ]
+      ]
+    },
+    {
+      "slug": "guide",
+      "title": "Using it",
+      "lead": "What the picture shows, and experiments worth trying.",
+      "parts": [
+        [
+          "docs/DOCUMENTATION.md",
+          "Reading the picture"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Settings"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Your own points"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Things to try"
+        ]
+      ]
+    },
+    {
+      "slug": "mathematics",
+      "title": "The mathematics",
+      "lead": "The formulas behind the learning, as the code uses them.",
+      "parts": [
+        [
+          "docs/DOCUMENTATION.md",
+          "How a network answers"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "How it learns"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "The attention page"
+        ]
+      ]
+    },
+    {
+      "slug": "comparing",
+      "title": "Comparing designs",
+      "lead": "Why one training run proves little, and what the comparison measures.",
+      "parts": [
+        [
+          "docs/DOCUMENTATION.md",
+          "Comparing fairly"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "A recorded comparison"
+        ]
+      ]
+    },
+    {
+      "slug": "paper",
+      "title": "Research paper",
+      "lead": "One training run is not enough: small networks compared from many random starts.",
+      "parts": [
+        [
+          "docs/PAPER.md",
+          null
+        ],
+        [
+          "docs/PAPER.md",
+          "Abstract"
+        ],
+        [
+          "docs/PAPER.md",
+          "Introduction"
+        ],
+        [
+          "docs/PAPER.md",
+          "Method"
+        ],
+        [
+          "docs/PAPER.md",
+          "Experiments"
+        ],
+        [
+          "docs/PAPER.md",
+          "Results"
+        ],
+        [
+          "docs/PAPER.md",
+          "Discussion"
+        ],
+        [
+          "docs/PAPER.md",
+          "Limits"
+        ],
+        [
+          "docs/PAPER.md",
+          "Reproducing this work"
+        ],
+        [
+          "docs/PAPER.md",
+          "References"
+        ]
+      ]
+    },
+    {
+      "slug": "code",
+      "title": "Run it and use the code",
+      "lead": "Start it on your computer, test it and use the network in your own program.",
+      "parts": [
+        [
+          "README.md",
+          "Run it"
+        ],
+        [
+          "README.md",
+          "Test it"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Files"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Using the network in code"
+        ]
+      ]
+    },
+    {
+      "slug": "limits",
+      "title": "Limits",
+      "lead": "What this is not, and who made what.",
+      "parts": [
+        [
+          "README.md",
+          "Limits"
+        ],
+        [
+          "README.md",
+          "Credits"
+        ],
+        [
+          "README.md",
+          "Licence and copyright"
+        ]
+      ]
+    }
+  ]
+}

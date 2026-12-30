@@ -1,1 +1,18 @@
-{"name":"neural-network-visualizer-3d","version":"1.0.0","type":"module","license":"MIT","author":"Mohammed Aflah <support@aflah.xyz>","scripts":{"start":"npx serve .","test":"node --test"}}
+{
+  "name": "neural-network-visualizer-3d",
+  "version": "2.0.0",
+  "description": "Train a neural network in the browser and watch it in 3D",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node --test",
+    "compare": "node research/compare.mjs",
+    "site": "node site/build.mjs"
+  },
+  "author": "Mohammed Aflah <support@aflah.xyz> (https://aflah.xyz)",
+  "license": "MIT",
+  "private": true,
+  "devDependencies": {
+    "marked": "^18.4.5"
+  }
+}

@@ -2,67 +2,234 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Neural Network Visualizer 3D by Mohammed Aflah</title>
-    <meta name="description" content="Watch a real neural network learn in 3D." />
-    <meta name="author" content="Mohammed Aflah" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6 8L26 16L6 24' stroke='%23412a5c' stroke-width='3' fill='none'/><circle cx='6' cy='8' r='5' fill='%23d6336c'/><circle cx='6' cy='24' r='5' fill='%23178f86'/><circle cx='26' cy='16' r='5' fill='%23412a5c'/></svg>"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- kit -->
+<title>Neural Network Visualizer 3D</title>
+<meta name="description" content="Train a real neural network in your browser and watch it in 3D: every weight, every neuron, one update worked out by hand, designs compared, and attention.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://neural.aflah.xyz/">
+<meta property="og:title" content="Neural Network Visualizer 3D"><meta property="og:description" content="Train a real neural network in your browser and watch it in 3D: every weight, every neuron, one update worked out by hand, designs compared, and attention."><meta property="og:image" content="https://neural.aflah.xyz/kit/preview.png"><meta name="twitter:card" content="summary_large_image">
+<style>html{--h:350}</style>
+<link rel="icon" href="./kit/icon.svg">
+<link rel="stylesheet" href="./kit/kit.css">
+<link rel="stylesheet" href="./kit/look.css">
+<script src="./kit/kit.js" data-first="dark" data-views="train one-update compare attention"></script>
+<!-- end of kit -->
     <link rel="stylesheet" href="src/style.css" />
     <script type="importmap">
       { "imports": { "three": "./vendor/three.module.min.js" } }
     </script>
   </head>
-  <body>
-    <canvas id="view" aria-label="3D neural network. Drag to turn, scroll to zoom."></canvas>
-    <header>
-      <h1>Watch a network learn</h1>
-      <p id="hint">It must separate pink points from teal ones. The landscape on the right is its current guess.</p>
-      <nav><a href="attention.html">Watch attention learn</a></nav>
-    </header>
-    <section id="score" aria-label="Progress">
-      <div><b id="acc"></b><span>unseen points right</span></div>
-      <div><b id="loss"></b><span>loss</span></div>
-      <div><b id="step"></b><span>training steps</span></div>
-      <canvas id="curve" width="440" height="110" role="img" aria-label="Loss over time"></canvas>
-    </section>
-    <form id="ctl">
-      <button type="button" id="play">Pause</button><button type="button" id="reset">Start over</button
-      ><label>Pattern<select id="data"></select></label
-      ><label
-        >Hidden layers<select id="layers">
-          <option>1</option>
-          <option selected>2</option>
-          <option>3</option>
-        </select></label
-      ><label
-        >Neurons in each<select id="width">
-          <option>2</option>
-          <option>4</option>
-          <option selected>8</option>
-          <option>12</option>
-        </select></label
-      ><label
-        >Activation<select id="act">
-          <option value="tanh">Tanh</option>
-          <option value="relu">ReLU</option>
-        </select></label
-      ><label
-        >Learning rate<select id="rate">
-          <option>0.001</option>
-          <option>0.003</option>
-          <option selected>0.01</option>
-          <option>0.03</option>
-          <option>0.1</option>
-        </select></label
-      ><label>Noise<input id="noise" type="range" min="0" max=".4" step=".05" value=".1" /></label>
-    </form>
-    <p id="key">
-      <i class="pos"></i>positive weight <i class="neg"></i>negative weight
-      <a href="mailto:support@aflah.xyz">© 2026 Mohammed Aflah, support@aflah.xyz</a>
-    </p>
-    <script type="module" src="src/main.js"></script>
+  <body class="frame">
+    <!-- frame -->
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="./"><img src="./kit/icon.svg" alt="" width="30" height="30"> Neural Network Visualizer 3D</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="./"><img src="./kit/icon.svg" alt="" width="30" height="30"> Neural Network Visualizer 3D</a>
+  <nav aria-label="Main">
+    <div><p>Learn</p><a href="./#train" data-for="train"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M200,152a31.84,31.84,0,0,0-19.53,6.68l-23.11-18A31.65,31.65,0,0,0,160,128c0-.74,0-1.48-.08-2.21l13.23-4.41A32,32,0,1,0,168,104c0,.74,0,1.48.08,2.21l-13.23,4.41A32,32,0,0,0,128,96a32.59,32.59,0,0,0-5.27.44L115.89,81A32,32,0,1,0,96,88a32.59,32.59,0,0,0,5.27-.44l6.84,15.4a31.92,31.92,0,0,0-8.57,39.64L73.83,165.44a32.06,32.06,0,1,0,10.63,12l25.71-22.84a31.91,31.91,0,0,0,37.36-1.24l23.11,18A31.65,31.65,0,0,0,168,184a32,32,0,1,0,32-32Zm0-64a16,16,0,1,1-16,16A16,16,0,0,1,200,88ZM80,56A16,16,0,1,1,96,72,16,16,0,0,1,80,56ZM56,208a16,16,0,1,1,16-16A16,16,0,0,1,56,208Zm56-80a16,16,0,1,1,16,16A16,16,0,0,1,112,128Zm88,72a16,16,0,1,1,16-16A16,16,0,0,1,200,200Z"/></svg> Train</a><a href="./#one-update" data-for="one-update"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H104a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM104,72H216a8,8,0,0,0,0-16H104a8,8,0,0,0,0,16ZM216,184H104a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM43.58,55.16,48,52.94V104a8,8,0,0,0,16,0V40a8,8,0,0,0-11.58-7.16l-16,8a8,8,0,0,0,7.16,14.32ZM79.77,156.72a23.73,23.73,0,0,0-9.6-15.95,24.86,24.86,0,0,0-34.11,4.7,23.63,23.63,0,0,0-3.57,6.46,8,8,0,1,0,15,5.47,7.84,7.84,0,0,1,1.18-2.13,8.76,8.76,0,0,1,12-1.59A7.91,7.91,0,0,1,63.93,159a7.64,7.64,0,0,1-1.57,5.78,1,1,0,0,0-.08.11L33.59,203.21A8,8,0,0,0,40,216H72a8,8,0,0,0,0-16H56l19.08-25.53A23.47,23.47,0,0,0,79.77,156.72Z"/></svg> One update</a><a href="./#compare" data-for="compare"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z"/></svg> Compare</a><a href="./#attention" data-for="attention"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></svg> Attention</a></div>
+    <div><p>Read</p><a href="./documentation/"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/neural-network-visualizer-3d"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>Everything is worked out in your browser. No library does the learning.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<!-- end of frame -->
+    <main id="main" tabindex="-1">
+      <section data-view="train" class="stack">
+        <header class="head">
+          <h1>Train a network</h1>
+          <p>It learns to tell two kinds of points apart. Lines are weights, balls are neurons, and the landscape is its answer for every place on the board.</p>
+        </header>
+        <div class="bench">
+          <div class="stack">
+            <div id="stage">
+              <canvas id="view" tabindex="0" aria-label="The network and its landscape in 3D. Drag or use the arrow keys to turn it, plus and minus to zoom, and press a ball to choose a neuron."></canvas>
+              <p id="flat" hidden>This browser cannot draw in 3D. The network still trains, and the flat board below shows its answer.</p>
+              <p id="land" role="status"></p>
+            </div>
+            <div class="row">
+              <button type="button" class="main" id="play">Pause</button>
+              <button type="button" id="once">One update</button>
+              <button type="button" id="reset">Start over</button>
+              <button type="button" id="all" hidden>Show the whole network</button>
+              <button type="button" id="home">Reset the camera</button>
+            </div>
+            <section class="panel" aria-label="Progress">
+              <dl class="facts">
+                <div><dt>Unseen points right</dt><dd id="acc"></dd></div>
+                <div><dt>Training points right</dt><dd id="acc-train"></dd></div>
+                <div><dt>Loss</dt><dd id="loss"></dd></div>
+                <div><dt>Updates</dt><dd id="step"></dd></div>
+                <div><dt>Weights and biases</dt><dd id="params"></dd></div>
+              </dl>
+            </section>
+          </div>
+          <form class="panel stack" onsubmit="return false">
+            <div id="set">
+              <label class="wide">Pattern<select id="data"></select></label>
+              <label>Hidden layers<select id="layers"></select></label>
+              <label>Neurons in each<select id="width"></select></label>
+              <label>Activation<select id="act"></select></label>
+              <label>Optimiser<select id="optimiser"></select></label>
+              <label>Learning rate<select id="rate"></select></label>
+              <label>Pull to zero (L2)<select id="l2"></select></label>
+              <label>Points per update<select id="batch"></select></label>
+              <label>Noise<select id="noise"></select></label>
+              <label class="wide">Updates per picture<input id="speed" type="range" min="1" max="30" value="6" /></label>
+              <div class="wide pair">
+                <label>Random start<input id="seed" type="number" min="0" max="999999" /></label>
+                <button type="button" id="fresh">Another</button>
+              </div>
+            </div>
+            <fieldset><legend>What the network sees of a point</legend><div id="inputs"></div></fieldset>
+            <div class="row">
+              <button type="button" id="share">Copy link</button>
+              <button type="button" id="save">Save network</button>
+              <label class="btn file">Open network<input type="file" id="open" accept=".json,application/json" /></label>
+              <button type="button" id="picture">Save picture</button>
+            </div>
+            <p class="quiet small" id="told" role="status"></p>
+          </form>
+        </div>
+        <div class="three">
+          <section class="panel">
+            <h2>Board</h2>
+            <canvas id="board" aria-label="The same answer seen from above, with the points"></canvas>
+            <div class="stack">
+              <p class="key"><span><i class="one"></i>Should be 1</span><span><i class="zero"></i>Should be 0</span></p>
+              <label class="tick"><input type="checkbox" id="hidden-points" />Show the unseen points</label>
+              <div id="own" class="stack" hidden>
+                <fieldset>
+                  <legend>Press the board to add a point</legend>
+                  <div class="row">
+                    <label class="tick"><input type="radio" name="kind" value="1" checked />Should be 1</label>
+                    <label class="tick"><input type="radio" name="kind" value="0" />Should be 0</label>
+                  </div>
+                </fieldset>
+                <div class="row"><button type="button" id="undo">Undo</button><button type="button" id="clear">Clear</button></div>
+              </div>
+            </div>
+          </section>
+          <section class="panel">
+            <h2>Loss</h2>
+            <p class="quiet small">How far the answers are from the truth. Lower is better.</p>
+            <canvas id="curve" role="img" aria-label="Loss on training points and on unseen points after each update"></canvas>
+          </section>
+          <section class="panel">
+            <h2>Neuron</h2>
+            <div id="neuron" class="stack"></div>
+          </section>
+        </div>
+      </section>
+
+      <section data-view="one-update" class="stack">
+        <header class="head">
+          <h1>One update, number by number</h1>
+          <p>A network with two hidden neurons gets one point. First it answers, then the error is sent back and each weight learns its share. Change the point and everything is worked out again.</p>
+        </header>
+        <div class="halves">
+          <section class="panel stack">
+            <h2>The network</h2>
+            <svg id="small-net" viewBox="0 0 540 250" role="img" aria-label="Two inputs, two hidden neurons and one answer, with the value of each"></svg>
+            <label><span>x: <output id="px-now"></output></span><input type="range" id="px" min="-1" max="1" step="0.05" value="0.6" /></label>
+            <label><span>y: <output id="py-now"></output></span><input type="range" id="py" min="-1" max="1" step="0.05" value="-0.4" /></label>
+            <label>Right answer<select id="target"><option>1</option><option>0</option></select></label>
+            <div class="row"><button type="button" class="main" id="take">Take one step</button><button type="button" id="take-new">New weights</button></div>
+            <p id="after" role="status"></p>
+          </section>
+          <div class="stack">
+            <section class="panel">
+              <h2>1. Forward: the answer</h2>
+              <div class="scroll"><table><tbody id="forward"></tbody></table></div>
+            </section>
+            <section class="panel stack">
+              <h2>2. The error</h2>
+              <p id="error"></p>
+            </section>
+          </div>
+        </div>
+        <section class="panel">
+          <h2>3. Backward: the slope of every weight</h2>
+          <p class="quiet">The slope says how fast the loss grows when this one number grows. The step moves each number against its slope, at a learning rate of 0.5. The measured slope comes from moving the number a little and looking at the loss: it must agree.</p>
+          <div class="scroll">
+            <table>
+              <thead><tr><th scope="col">From and to</th><th scope="col" class="num">Now</th><th scope="col" class="num">Slope, worked out</th><th scope="col" class="num">Slope, measured</th><th scope="col" class="num">After one step</th></tr></thead>
+              <tbody id="slopes"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section data-view="compare" class="stack">
+        <header class="head">
+          <h1>Compare designs</h1>
+          <p>One training run can be lucky. This trains every design from several random starts and measures each on 400 points it never saw.</p>
+        </header>
+        <section class="panel stack">
+          <div class="cols" style="grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr))">
+            <label>Pattern<select id="c-data"></select></label>
+            <label>Noise<select id="c-noise"></select></label>
+            <label>Random starts<select id="seeds"><option>3</option><option selected>5</option><option>10</option></select></label>
+            <label>Updates in each run<select id="c-steps"><option>300</option><option selected>800</option><option>2000</option></select></label>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead><tr><th scope="col">Design</th><th scope="col">Hidden layers</th><th scope="col">Neurons</th><th scope="col">Activation</th><th scope="col">Optimiser</th><th scope="col">Rate</th><th scope="col">L2</th><th scope="col">Sees</th><th scope="col" class="num">Numbers to learn</th><th scope="col"><span class="hidden">Remove</span></th></tr></thead>
+              <tbody id="designs"></tbody>
+            </table>
+          </div>
+          <div class="row"><button type="button" class="main" id="run">Compare</button><button type="button" id="add">Add a design</button><button type="button" id="c-csv" hidden>Save as CSV</button></div>
+          <p role="status" id="c-told"></p>
+        </section>
+        <section class="panel" id="compared" hidden>
+          <h2>Results on unseen points</h2>
+          <div class="scroll">
+            <table>
+              <thead><tr><th scope="col">Design</th><th scope="col">Points right, each run</th><th scope="col" class="num">Average</th><th scope="col" class="num">Lowest to highest</th><th scope="col" class="num">Loss</th><th scope="col" class="num">Better on training by (points)</th></tr></thead>
+              <tbody id="c-rows"></tbody>
+            </table>
+          </div>
+          <p class="quiet small" id="scale"></p>
+        </section>
+      </section>
+
+      <section data-view="attention" class="stack">
+        <header class="head">
+          <h1>Watch attention learn</h1>
+          <p>Attention is the part of a language model that decides which earlier words matter. Here one small attention head is asked which number is under a letter. It starts with random weights, so at first it looks everywhere.</p>
+        </header>
+        <div class="halves">
+          <section class="panel stack" aria-label="Attention for one question">
+            <div id="cards"></div>
+            <svg id="lines" aria-hidden="true"></svg>
+            <p id="question"></p>
+            <p id="answer" role="status"></p>
+            <div class="row middle">
+              <button type="button" class="main" id="a-play">Pause</button>
+              <button type="button" id="a-next">New cards</button>
+              <button type="button" id="a-reset">Start over</button>
+            </div>
+          </section>
+          <section class="panel stack">
+            <h2>What it has learned</h2>
+            <p id="a-score"></p>
+            <div class="scroll">
+              <table>
+                <thead><tr id="letters"><th scope="col"><span class="hidden">Letter asked about</span></th></tr></thead>
+                <tbody id="grid"></tbody>
+              </table>
+            </div>
+            <p class="quiet small">Each row is a letter being asked about, and each column is the letter on a card. A high number means "look here", a low one "ignore this". Nobody tells it that A should match A. The diagonal grows because looking there gives fewer wrong answers.</p>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="src/train-view.js"></script>
+    <script type="module" src="src/step-view.js"></script>
+    <script type="module" src="src/compare-view.js"></script>
+    <script type="module" src="src/attention-view.js"></script>
   </body>
 </html>

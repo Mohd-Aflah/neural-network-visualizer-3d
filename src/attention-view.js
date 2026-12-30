@@ -39,7 +39,7 @@ function newCards() {
 }
 function play(on) {
   playing = on;
-  $('play').textContent = on ? 'Pause' : 'Train';
+  $('a-play').textContent = on ? 'Pause' : 'Train';
 }
 const percent = (v) => `${Math.round(v * 100)}%`;
 
@@ -69,7 +69,7 @@ function draw() {
 }
 function drawGrid(asked) {
   const test = head.evaluate(unseen);
-  $('score').textContent =
+  $('a-score').textContent =
     `${percent(test.accuracy)} right on ${unseen.length} rows it never trained on, after ${head.step} updates.`;
   $('grid').replaceChildren(
     ...LETTERS.map((letter, i) => {
@@ -80,7 +80,7 @@ function drawGrid(asked) {
           const score = head.match(i, j);
           const cell = el('td', score.toFixed(1));
           const strength = Math.min(1, Math.abs(score) / 4);
-          cell.style.background = `color-mix(in srgb, var(--${score > 0 ? 'pink' : 'teal'}) ${Math.round(strength * 60)}%, #fff)`;
+          cell.style.background = `color-mix(in srgb, var(--${score > 0 ? 'one' : 'zero'}) ${Math.round(strength * 45)}%, var(--surface))`;
           return cell;
         }),
       );
@@ -89,7 +89,7 @@ function drawGrid(asked) {
   );
 }
 function frame(now) {
-  if (playing && now - (last ?? 0) > STEP_TIME) {
+  if (playing && document.documentElement.dataset.view === 'attention' && now - (last ?? 0) > STEP_TIME) {
     last = now;
     const steps = matchMedia('(prefers-reduced-motion: reduce)').matches ? 50 : 3;
     for (let i = 0; i < steps; i++)
@@ -103,9 +103,10 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 $('letters').append(...LETTERS.map((letter) => el('th', letter)));
-$('play').onclick = () => play(!playing);
-$('next').onclick = newCards;
-$('reset').onclick = reset;
+$('a-play').onclick = () => play(!playing);
+$('a-next').onclick = newCards;
+$('a-reset').onclick = reset;
 addEventListener('resize', draw);
+addEventListener('themechange', draw);
 reset();
 requestAnimationFrame(frame);

@@ -1,0 +1,648 @@
+{
+ "groups": [
+  {
+   "name": "0.5 to 2 points",
+   "pairs": 31,
+   "wrong": 0.1323,
+   "equal": 0.2484
+  },
+  {
+   "name": "2 to 5 points",
+   "pairs": 13,
+   "wrong": 0.1808,
+   "equal": 0.2577
+  },
+  {
+   "name": "More than 5 points",
+   "pairs": 22,
+   "wrong": 0,
+   "equal": 0.0114
+  }
+ ],
+ "pairs": [
+  {
+   "pattern": "Stripes",
+   "better": "1 layer of 12",
+   "worse": "1 layer of 4",
+   "gap": 0.0423,
+   "wrong": 0.35,
+   "equal": 0
+  },
+  {
+   "pattern": "Stripes",
+   "better": "2 layers of 8",
+   "worse": "1 layer of 4",
+   "gap": 0.0333,
+   "wrong": 0.4,
+   "equal": 0.05
+  },
+  {
+   "pattern": "Stripes",
+   "better": "2 layers of 8, ReLU",
+   "worse": "1 layer of 4",
+   "gap": 0.0431,
+   "wrong": 0.4,
+   "equal": 0
+  },
+  {
+   "pattern": "Stripes",
+   "better": "1 layer of 4",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.2096,
+   "wrong": 0,
+   "equal": 0
+  },
+  {
+   "pattern": "Stripes",
+   "better": "2 layers of 8, with sines",
+   "worse": "1 layer of 4",
+   "gap": 0.0235,
+   "wrong": 0.55,
+   "equal": 0
+  },
+  {
+   "pattern": "Stripes",
+   "better": "3 layers of 12",
+   "worse": "1 layer of 4",
+   "gap": 0.0413,
+   "wrong": 0.35,
+   "equal": 0
+  },
+  {
+   "pattern": "Stripes",
+   "better": "1 layer of 12",
+   "worse": "2 layers of 8",
+   "gap": 0.009,
+   "wrong": 0.5,
+   "equal": 0.1
+  },
+  {
+   "pattern": "Stripes",
+   "better": "1 layer of 12",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.2519,
+   "wrong": 0,
+   "equal": 0
+  },
+  {
+   "pattern": "Stripes",
+   "better": "1 layer of 12",
+   "worse": "2 layers of 8, with sines",
+   "gap": 0.0188,
+   "wrong": 0.05,
+   "equal": 0
+  },
+  {
+   "pattern": "Stripes",
+   "better": "2 layers of 8, ReLU",
+   "worse": "2 layers of 8",
+   "gap": 0.0099,
+   "wrong": 0.45,
+   "equal": 0.1
+  },
+  {
+   "pattern": "Stripes",
+   "better": "2 layers of 8",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.2429,
+   "wrong": 0,
+   "equal": 0
+  },
+  {
+   "pattern": "Stripes",
+   "better": "2 layers of 8",
+   "worse": "2 layers of 8, with sines",
+   "gap": 0.0098,
+   "wrong": 0.35,
+   "equal": 0.05
+  },
+  {
+   "pattern": "Stripes",
+   "better": "3 layers of 12",
+   "worse": "2 layers of 8",
+   "gap": 0.008,
+   "wrong": 0.5,
+   "equal": 0.05
+  },
+  {
+   "pattern": "Stripes",
+   "better": "2 layers of 8, ReLU",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.2528,
+   "wrong": 0,
+   "equal": 0
+  },
+  {
+   "pattern": "Stripes",
+   "better": "2 layers of 8, ReLU",
+   "worse": "2 layers of 8, with sines",
+   "gap": 0.0196,
+   "wrong": 0.15,
+   "equal": 0.05
+  },
+  {
+   "pattern": "Stripes",
+   "better": "2 layers of 8, with sines",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.2331,
+   "wrong": 0,
+   "equal": 0
+  },
+  {
+   "pattern": "Stripes",
+   "better": "3 layers of 12",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.2509,
+   "wrong": 0,
+   "equal": 0
+  },
+  {
+   "pattern": "Stripes",
+   "better": "3 layers of 12",
+   "worse": "2 layers of 8, with sines",
+   "gap": 0.0178,
+   "wrong": 0.15,
+   "equal": 0.15
+  },
+  {
+   "pattern": "Rings",
+   "better": "1 layer of 12",
+   "worse": "1 layer of 4",
+   "gap": 0.0054,
+   "wrong": 0,
+   "equal": 0.15
+  },
+  {
+   "pattern": "Rings",
+   "better": "2 layers of 8",
+   "worse": "1 layer of 4",
+   "gap": 0.0058,
+   "wrong": 0,
+   "equal": 0.15
+  },
+  {
+   "pattern": "Rings",
+   "better": "2 layers of 8, ReLU",
+   "worse": "1 layer of 4",
+   "gap": 0.0056,
+   "wrong": 0,
+   "equal": 0.15
+  },
+  {
+   "pattern": "Rings",
+   "better": "1 layer of 4",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.007,
+   "wrong": 0.6,
+   "equal": 0.05
+  },
+  {
+   "pattern": "Rings",
+   "better": "2 layers of 8, with sines",
+   "worse": "1 layer of 4",
+   "gap": 0.0053,
+   "wrong": 0,
+   "equal": 0.2
+  },
+  {
+   "pattern": "Rings",
+   "better": "3 layers of 12",
+   "worse": "1 layer of 4",
+   "gap": 0.0056,
+   "wrong": 0,
+   "equal": 0.15
+  },
+  {
+   "pattern": "Rings",
+   "better": "1 layer of 12",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.0124,
+   "wrong": 0,
+   "equal": 0.6
+  },
+  {
+   "pattern": "Rings",
+   "better": "2 layers of 8",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.0128,
+   "wrong": 0,
+   "equal": 0.6
+  },
+  {
+   "pattern": "Rings",
+   "better": "2 layers of 8, ReLU",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.0126,
+   "wrong": 0.05,
+   "equal": 0.55
+  },
+  {
+   "pattern": "Rings",
+   "better": "2 layers of 8, with sines",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.0123,
+   "wrong": 0.1,
+   "equal": 0.5
+  },
+  {
+   "pattern": "Rings",
+   "better": "3 layers of 12",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.0126,
+   "wrong": 0,
+   "equal": 0.65
+  },
+  {
+   "pattern": "Spirals",
+   "better": "1 layer of 12",
+   "worse": "1 layer of 4",
+   "gap": 0.1824,
+   "wrong": 0,
+   "equal": 0
+  },
+  {
+   "pattern": "Spirals",
+   "better": "2 layers of 8",
+   "worse": "1 layer of 4",
+   "gap": 0.2023,
+   "wrong": 0,
+   "equal": 0
+  },
+  {
+   "pattern": "Spirals",
+   "better": "2 layers of 8, ReLU",
+   "worse": "1 layer of 4",
+   "gap": 0.2004,
+   "wrong": 0,
+   "equal": 0
+  },
+  {
+   "pattern": "Spirals",
+   "better": "1 layer of 4",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.1495,
+   "wrong": 0,
+   "equal": 0
+  },
+  {
+   "pattern": "Spirals",
+   "better": "2 layers of 8, with sines",
+   "worse": "1 layer of 4",
+   "gap": 0.211,
+   "wrong": 0,
+   "equal": 0
+  },
+  {
+   "pattern": "Spirals",
+   "better": "3 layers of 12",
+   "worse": "1 layer of 4",
+   "gap": 0.2077,
+   "wrong": 0,
+   "equal": 0
+  },
+  {
+   "pattern": "Spirals",
+   "better": "2 layers of 8",
+   "worse": "1 layer of 12",
+   "gap": 0.0199,
+   "wrong": 0.15,
+   "equal": 0.05
+  },
+  {
+   "pattern": "Spirals",
+   "better": "2 layers of 8, ReLU",
+   "worse": "1 layer of 12",
+   "gap": 0.018,
+   "wrong": 0.25,
+   "equal": 0
+  },
+  {
+   "pattern": "Spirals",
+   "better": "1 layer of 12",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.3319,
+   "wrong": 0,
+   "equal": 0
+  },
+  {
+   "pattern": "Spirals",
+   "better": "2 layers of 8, with sines",
+   "worse": "1 layer of 12",
+   "gap": 0.0286,
+   "wrong": 0.05,
+   "equal": 0
+  },
+  {
+   "pattern": "Spirals",
+   "better": "3 layers of 12",
+   "worse": "1 layer of 12",
+   "gap": 0.0254,
+   "wrong": 0.05,
+   "equal": 0
+  },
+  {
+   "pattern": "Spirals",
+   "better": "2 layers of 8",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.3518,
+   "wrong": 0,
+   "equal": 0
+  },
+  {
+   "pattern": "Spirals",
+   "better": "2 layers of 8, with sines",
+   "worse": "2 layers of 8",
+   "gap": 0.0088,
+   "wrong": 0.1,
+   "equal": 0.5
+  },
+  {
+   "pattern": "Spirals",
+   "better": "3 layers of 12",
+   "worse": "2 layers of 8",
+   "gap": 0.0055,
+   "wrong": 0.2,
+   "equal": 0.45
+  },
+  {
+   "pattern": "Spirals",
+   "better": "2 layers of 8, ReLU",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.3499,
+   "wrong": 0,
+   "equal": 0
+  },
+  {
+   "pattern": "Spirals",
+   "better": "2 layers of 8, with sines",
+   "worse": "2 layers of 8, ReLU",
+   "gap": 0.0106,
+   "wrong": 0.1,
+   "equal": 0.35
+  },
+  {
+   "pattern": "Spirals",
+   "better": "3 layers of 12",
+   "worse": "2 layers of 8, ReLU",
+   "gap": 0.0074,
+   "wrong": 0.2,
+   "equal": 0.25
+  },
+  {
+   "pattern": "Spirals",
+   "better": "2 layers of 8, with sines",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.3605,
+   "wrong": 0,
+   "equal": 0
+  },
+  {
+   "pattern": "Spirals",
+   "better": "3 layers of 12",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.3572,
+   "wrong": 0,
+   "equal": 0
+  },
+  {
+   "pattern": "Checkers",
+   "better": "1 layer of 12",
+   "worse": "1 layer of 4",
+   "gap": 0.0165,
+   "wrong": 0.05,
+   "equal": 0.25
+  },
+  {
+   "pattern": "Checkers",
+   "better": "2 layers of 8",
+   "worse": "1 layer of 4",
+   "gap": 0.0176,
+   "wrong": 0,
+   "equal": 0.25
+  },
+  {
+   "pattern": "Checkers",
+   "better": "2 layers of 8, ReLU",
+   "worse": "1 layer of 4",
+   "gap": 0.0184,
+   "wrong": 0,
+   "equal": 0.25
+  },
+  {
+   "pattern": "Checkers",
+   "better": "2 layers of 8, plain descent",
+   "worse": "1 layer of 4",
+   "gap": 0.0133,
+   "wrong": 0.1,
+   "equal": 0.2
+  },
+  {
+   "pattern": "Checkers",
+   "better": "2 layers of 8, with sines",
+   "worse": "1 layer of 4",
+   "gap": 0.018,
+   "wrong": 0.05,
+   "equal": 0.2
+  },
+  {
+   "pattern": "Checkers",
+   "better": "3 layers of 12",
+   "worse": "1 layer of 4",
+   "gap": 0.0175,
+   "wrong": 0,
+   "equal": 0.25
+  },
+  {
+   "pattern": "Checkers",
+   "better": "2 layers of 8, ReLU",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.0051,
+   "wrong": 0,
+   "equal": 0.45
+  },
+  {
+   "pattern": "Moons",
+   "better": "1 layer of 12",
+   "worse": "1 layer of 4",
+   "gap": 0.0259,
+   "wrong": 0,
+   "equal": 0.65
+  },
+  {
+   "pattern": "Moons",
+   "better": "2 layers of 8",
+   "worse": "1 layer of 4",
+   "gap": 0.0259,
+   "wrong": 0,
+   "equal": 0.65
+  },
+  {
+   "pattern": "Moons",
+   "better": "2 layers of 8, ReLU",
+   "worse": "1 layer of 4",
+   "gap": 0.0259,
+   "wrong": 0,
+   "equal": 0.65
+  },
+  {
+   "pattern": "Moons",
+   "better": "1 layer of 4",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.0433,
+   "wrong": 0.2,
+   "equal": 0.05
+  },
+  {
+   "pattern": "Moons",
+   "better": "2 layers of 8, with sines",
+   "worse": "1 layer of 4",
+   "gap": 0.0259,
+   "wrong": 0,
+   "equal": 0.65
+  },
+  {
+   "pattern": "Moons",
+   "better": "3 layers of 12",
+   "worse": "1 layer of 4",
+   "gap": 0.0259,
+   "wrong": 0,
+   "equal": 0.65
+  },
+  {
+   "pattern": "Moons",
+   "better": "1 layer of 12",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.0691,
+   "wrong": 0,
+   "equal": 0.05
+  },
+  {
+   "pattern": "Moons",
+   "better": "2 layers of 8",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.0691,
+   "wrong": 0,
+   "equal": 0.05
+  },
+  {
+   "pattern": "Moons",
+   "better": "2 layers of 8, ReLU",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.0691,
+   "wrong": 0,
+   "equal": 0.05
+  },
+  {
+   "pattern": "Moons",
+   "better": "2 layers of 8, with sines",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.0691,
+   "wrong": 0,
+   "equal": 0.05
+  },
+  {
+   "pattern": "Moons",
+   "better": "3 layers of 12",
+   "worse": "2 layers of 8, plain descent",
+   "gap": 0.0691,
+   "wrong": 0,
+   "equal": 0.05
+  }
+ ],
+ "attention": [
+  {
+   "head": "Learns where to look",
+   "points": [
+    {
+     "updates": 0,
+     "accuracy": 0.128,
+     "spread": 0.0256,
+     "lowest": 0.08,
+     "onRightCard": 0.2001
+    },
+    {
+     "updates": 50,
+     "accuracy": 0.9956,
+     "spread": 0.0131,
+     "lowest": 0.955,
+     "onRightCard": 0.9018
+    },
+    {
+     "updates": 100,
+     "accuracy": 1,
+     "spread": 0,
+     "lowest": 1,
+     "onRightCard": 0.9968
+    },
+    {
+     "updates": 200,
+     "accuracy": 1,
+     "spread": 0,
+     "lowest": 1,
+     "onRightCard": 0.9983
+    },
+    {
+     "updates": 400,
+     "accuracy": 1,
+     "spread": 0,
+     "lowest": 1,
+     "onRightCard": 0.9988
+    },
+    {
+     "updates": 800,
+     "accuracy": 1,
+     "spread": 0,
+     "lowest": 1,
+     "onRightCard": 0.9992
+    }
+   ]
+  },
+  {
+   "head": "Looks everywhere equally",
+   "points": [
+    {
+     "updates": 0,
+     "accuracy": 0.1285,
+     "spread": 0.0265,
+     "lowest": 0.077,
+     "onRightCard": 0.2
+    },
+    {
+     "updates": 50,
+     "accuracy": 0.3741,
+     "spread": 0.0105,
+     "lowest": 0.347,
+     "onRightCard": 0.2
+    },
+    {
+     "updates": 100,
+     "accuracy": 0.3879,
+     "spread": 0.0157,
+     "lowest": 0.359,
+     "onRightCard": 0.2
+    },
+    {
+     "updates": 200,
+     "accuracy": 0.3883,
+     "spread": 0.014,
+     "lowest": 0.357,
+     "onRightCard": 0.2
+    },
+    {
+     "updates": 400,
+     "accuracy": 0.3842,
+     "spread": 0.0117,
+     "lowest": 0.367,
+     "onRightCard": 0.2
+    },
+    {
+     "updates": 800,
+     "accuracy": 0.3878,
+     "spread": 0.0142,
+     "lowest": 0.365,
+     "onRightCard": 0.2
+    }
+   ]
+  }
+ ]
+}
