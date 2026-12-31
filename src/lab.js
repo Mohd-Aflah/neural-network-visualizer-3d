@@ -28,7 +28,8 @@ export const DEFAULTS = {
 };
 
 /** Keeps every setting that is allowed and falls back to the default for the rest. */
-export function clean(raw = {}) {
+export function clean(raw) {
+  raw ??= {};
   const out = { ...DEFAULTS, inputs: [...DEFAULTS.inputs] };
   for (const [name, allowed] of Object.entries(CHOICES)) {
     const found = allowed.find((v) => String(v) === String(raw[name]));
@@ -36,7 +37,7 @@ export function clean(raw = {}) {
   }
   const seed = Math.trunc(Number(raw.seed));
   if (raw.seed !== undefined && raw.seed !== '' && seed >= 0 && seed <= 999999) out.seed = seed;
-  const inputs = Object.keys(INPUTS).filter((name) => raw.inputs?.includes(name));
+  const inputs = Object.keys(INPUTS).filter((name) => Array.isArray(raw.inputs) && raw.inputs.includes(name));
   if (inputs.length) out.inputs = inputs;
   return out;
 }
@@ -112,12 +113,12 @@ export function open(text) {
   const settings = clean(file.settings),
     net = new Network(sizesOf(settings), settings.act, () => 0.5),
     number = (v) => typeof v === 'number' && Number.isFinite(v),
+    list = (v, length) => Array.isArray(v) && v.length === length,
     fits =
-      Array.isArray(file.weights) &&
-      Array.isArray(file.biases) &&
-      net.w.every((L, l) => file.weights[l]?.length === L.length && file.biases[l]?.length === L.length) &&
-      net.w.every((L, l) => L.every((row, j) => file.weights[l][j]?.length === row.length && file.weights[l][j].every(number))) &&
-      file.biases.every((row) => row.every(number));
+      list(file.weights, net.w.length) &&
+      list(file.biases, net.w.length) &&
+      net.w.every((L, l) => list(file.weights[l], L.length) && list(file.biases[l], L.length) && file.biases[l].every(number)) &&
+      net.w.every((L, l) => L.every((row, j) => list(file.weights[l][j], row.length) && file.weights[l][j].every(number)));
   if (!fits) throw new Error('The weights in this file do not fit its settings.');
   net.w = file.weights;
   net.b = file.biases;

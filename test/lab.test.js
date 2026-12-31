@@ -88,3 +88,19 @@ test('a network opened from a file starts Adam anew and keeps its count of updat
   assert.ok(moved(net, before) <= settings.rate * 1.000001, `a number moved by ${moved(net, before)}`);
   assert.equal(net.step, 5001);
 });
+test('damaged saved networks are refused in plain words', () => {
+  const settings = clean({ layers: 1 }), good = JSON.parse(save(begin(settings).net, settings));
+  for (const bad of [
+    { ...good, weights: [...good.weights, [[1]]], biases: [...good.biases, [0]] }, // one layer too many
+    { ...good, biases: [...good.biases, 5] },
+    { ...good, biases: [good.biases[0], 'a'] },
+    { ...good, weights: [good.weights[0], ['abcdefgh']] },
+    { ...good, settings: null },
+  ])
+    assert.throws(() => open(JSON.stringify(bad)), { name: 'Error', message: /saved network|do not fit/ });
+});
+test('settings that are no settings at all fall back to the defaults', () => {
+  assert.deepEqual(clean(null), DEFAULTS);
+  assert.deepEqual(clean({ inputs: 5 }), DEFAULTS);
+  assert.deepEqual(clean('x'), DEFAULTS);
+});
