@@ -67,3 +67,24 @@ test('sizes, number of weights and summary', () => {
   assert.deepEqual([s.mean, s.low, s.high, s.loss], [0.75, 0.5, 1, 0.5]);
   assert.ok(Math.abs(s.gap - 0.1) < 1e-12);
 });
+const numbers = (net) => [...net.w.flat(2), ...net.b.flat()],
+  moved = (net, before) => Math.max(...numbers(net).map((v, i) => Math.abs(v - before[i])));
+test('a change of optimiser while training starts Adam anew', () => {
+  // The first step of Adam is as large as the learning rate at most, whatever the slope and whatever came before.
+  for (const first of ['momentum', 'sgd']) {
+    const settings = clean({ optimiser: first }), run = begin(settings);
+    for (let i = 0; i < 300; i++) update(run, settings);
+    const before = numbers(run.net), loss = run.net.evaluate(run.train).loss;
+    update(run, { ...settings, optimiser: 'adam' });
+    assert.ok(moved(run.net, before) <= settings.rate * 1.000001, `${first}: a number moved by ${moved(run.net, before)}`);
+    assert.ok(run.net.evaluate(run.train).loss < loss + 0.05, `${first}: the loss jumped`);
+    assert.equal(run.net.step, 301);
+  }
+});
+test('a network opened from a file starts Adam anew and keeps its count of updates', () => {
+  const settings = clean({}), run = begin(settings), file = JSON.parse(save(run.net, settings));
+  const { net } = open(JSON.stringify({ ...file, step: 5000 })), before = numbers(net);
+  net.train(run.train, settings.rate, settings);
+  assert.ok(moved(net, before) <= settings.rate * 1.000001, `a number moved by ${moved(net, before)}`);
+  assert.equal(net.step, 5001);
+});

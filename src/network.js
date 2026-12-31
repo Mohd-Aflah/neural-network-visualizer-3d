@@ -78,8 +78,16 @@ export class Network {
    * l2 pulls every weight, but no bias, towards zero: it adds l2 times the weight to its gradient.
    */
   train(data, rate = 0.01, { optimiser = 'adam', l2 = 0 } = {}) {
+    // The running averages belong to one optimiser. When it changes they start at zero again, and Adam corrects them
+    // by the count of its own updates since then, not by the count of all updates.
+    if (optimiser !== this.optimiser) {
+      this.optimiser = optimiser;
+      this.since = 0;
+      for (const L of [...this.m, ...this.v]) for (const r of L) r.fill(0);
+    }
+    this.step++;
     const g = this.gradient(data),
-      t = ++this.step,
+      t = ++this.since,
       c1 = 1 - 0.9 ** t,
       c2 = 1 - 0.999 ** t;
     g.forEach((L, l) =>
